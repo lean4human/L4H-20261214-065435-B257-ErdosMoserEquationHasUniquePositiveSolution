@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-065435-B257-ErdosMoserEquationHasUniquePositiveSolution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e7be04768b0bb6a84df2af68f215bbe36a8901094ccc219b3953836436f84794",
+      "source": {
+        "revision": "c12bc35b081f2a9923e842264b63ac4c6f3f7efe",
+        "path": "README.md",
+        "sha256": "9ae9f39acf18b60f2a99fb2a588d362e28e07680307703b25c7632636af9ce02",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Bernd C. Kellner, On Stronger Conjectures that Imply the Erdős–Moser Conjecture, arXiv:1003.1646v1 (8 March 2010). Page 1, abstract and Section 1, Conjecture 1, equation (1).",
+        "prior_credit": "Pieter Moree records that Paul Erdős posed the nontrivial-solution conjecture in a letter to Leo Moser around 1950. Moser proved a lower bound for any nontrivial solution in 1953. Bernd C. Kellner states the equivalent positive-integer uniqueness conjecture in the cited 2010 version."
+      },
+      "reading": {
+        "en": {
+          "statement": "Write $S_k(m)=\\sum_{i=1}^{m-1}i^k$. Consider the Erdős–Moser equation\n\n$$\nS_k(m)=m^k\n$$\n\nIs $(k,m)=(1,3)$ its only solution in positive integers? This pair satisfies the equation since $1+2=3$.",
+          "title": "Erdős–Moser Equation",
+          "value": "The formal statement fixes the summation range and the conditions on both unknowns, so a proof can establish uniqueness and a positive integer solution different from the known pair can refute it."
+        },
+        "zh": {
+          "statement": "记 $S_k(m)=\\sum_{i=1}^{m-1}i^k$。考虑丢番图方程\n\n$$\nS_k(m)=m^k\n$$\n\n它的唯一正整数解是否为 $(k,m)=(1,3)$？由 $1+2=3$ 可知，这一对整数确实是解。",
+          "title": "Erdős–Moser 方程",
+          "value": "形式化题面明确了求和上下限和两个未知数的取值范围，使证明可以确立唯一性，也使异于已知解的正整数解可以否证猜想。"
+        }
+      }
+    }
+  }
 }
