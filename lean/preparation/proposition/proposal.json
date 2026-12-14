@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $S_k(m)=\\sum_{i=1}^{m-1}i^k$.",
+      "id": "en-sum",
+      "lean_fragment": "Finset.sum (Finset.Ico 1 m) (fun i : ℕ => i ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_k(m)=m^k\n$$",
+      "id": "en-equation",
+      "lean_fragment": "Finset.sum (Finset.Ico 1 m) (fun i : ℕ => i ^ k) = m ^ k →\n  k = 1 ∧ m = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $k$ and $m$ are positive integers. When $m=1$, the sum is empty and has value zero.",
+      "id": "en-domain",
+      "lean_fragment": "∀ k m : ℕ, 0 < k → 0 < m →\n  Finset.sum (Finset.Ico 1 m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $(k,m)=(1,3)$ its only solution in positive integers? This pair satisfies the equation since $1+2=3$.",
+      "id": "en-unique",
+      "lean_fragment": "k = 1 ∧ m = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $S_k(m)=\\sum_{i=1}^{m-1}i^k$。",
+      "id": "zh-sum",
+      "lean_fragment": "Finset.sum (Finset.Ico 1 m) (fun i : ℕ => i ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "考虑丢番图方程\n\n$$\nS_k(m)=m^k\n$$",
+      "id": "zh-equation",
+      "lean_fragment": "Finset.sum (Finset.Ico 1 m) (fun i : ℕ => i ^ k) = m ^ k →\n  k = 1 ∧ m = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k$ 和 $m$ 均为正整数。$m=1$ 时，左边是空和，取值为零。",
+      "id": "zh-domain",
+      "lean_fragment": "∀ k m : ℕ, 0 < k → 0 < m →\n  Finset.sum (Finset.Ico 1 m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "它的唯一正整数解是否为 $(k,m)=(1,3)$？由 $1+2=3$ 可知，这一对整数确实是解。",
+      "id": "zh-unique",
+      "lean_fragment": "k = 1 ∧ m = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-84ddaeb26963286090f91aed3eded3d8c89b5e02",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the summation range and both positive domains. A proof establishes uniqueness using the known solution, and a different positive solution provides a refutation.",
+      "credit": "Pieter Moree credits Paul Erdős with the conjecture in a letter to Leo Moser around 1950. Moser proved a lower bound in 1953. Bernd C. Kellner states the positive-integer uniqueness formulation in his 2010 preprint.",
+      "motivation": "The equation asks whether a sum of consecutive positive integer powers can equal the next power. The first-power solution is known, and the question is whether any higher exponent works.",
+      "statement": "Write $S_k(m)=\\sum_{i=1}^{m-1}i^k$. Consider the Erdős–Moser equation\n\n$$\nS_k(m)=m^k\n$$\n\nIs $(k,m)=(1,3)$ its only solution in positive integers? This pair satisfies the equation since $1+2=3$.",
+      "title": "Erdős–Moser Equation"
+    },
+    "zh": {
+      "contribution": "Lean 固定了求和区间及两个正整数变量。已知解可直接验算，证明该命题即可确立唯一性，任何异于已知解的正整数解都可用于否证。",
+      "credit": "据 Pieter Moree 记载，Paul Erdős 约在 1950 年写给 Leo Moser 的信中提出猜想。Moser 在 1953 年证明了非平凡解的下界。Bernd C. Kellner 在 2010 年预印本中给出正整数解唯一的表述。",
+      "motivation": "把从整数 1 开始的连续正整数分别取同一次幂再相加，所得的和何时等于下一个整数的同次幂？一次幂已有解，猜想追问更高的指数是否可能有解。",
+      "statement": "记 $S_k(m)=\\sum_{i=1}^{m-1}i^k$。考虑丢番图方程\n\n$$\nS_k(m)=m^k\n$$\n\n它的唯一正整数解是否为 $(k,m)=(1,3)$？由 $1+2=3$ 可知，这一对整数确实是解。",
+      "title": "Erdős–Moser 方程"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-065435-B257-ErdosMoserEquationHasUniquePositiveSolution",
+  "review_scope": {
+    "boundary_cases": "m=1 时是空和与一，m=2 时是一与至少为二。m=0 在正指数下会给出零等于零，故 0<m 是实质限制。k=0 也由原题正性排除。",
+    "correspondence": {
+      "conclusion": "凡满足方程的正整数对，指数为 1 且端点为 3。推翻命题须证明该全称断言的否定，给出不同的正整数解即可。",
+      "correspondence": "指数为 1 时，用 2S_1(m)=m(m−1) 和可约去的正数 m 得 m=3，并验算 1+2=3。其余正指数正好是清单所问的 k≥2。",
+      "definitions": "S_k(m) 是从 1 到 m 减一的 k 次幂和。Lean 的半开有限区间 Finset.Ico 1 m 和自然数幂逐项保留其定义。",
+      "hypotheses": "变量 k 和 m 分别要求为正整数。Lean 的全称量词取自然数，再显式给出两个严格正性前提和原方程前提。",
+      "reviewer": "site-review-EbNM6KGAFsRrE3d7cqfa0M7H7JfOQ4qHQKROdYR3FL8",
+      "scope": "本题覆盖 Kellner 猜想 1 的全部正整数。第 3、4 节强化猜想及结尾的最大公约数求式问题各自有额外对象。",
+      "source_statement": "Kellner 的 arXiv:1003.1646v1 印刷第 1 页摘要排除指数至少为 2 的正整数解，第 1 节猜想 1 和式 (1) 表述同一方程的正整数解唯一性。"
+    },
+    "dependencies": "冻结文件导入 Mathlib，使用有限区间、有限求和、自然数幂及逻辑连接词。上游声明只用于比对受审命题，真值仍由正式解答验收决定。",
+    "domains": "k 和 m 是独立的全称正整数变量，i 只在给定 m 的有限区间内取自然数。式中的左右两边共用同一 k。",
+    "nonvacuity": "在 k=1、m=3 时，求和区间含 1 和 2，等式直接成立。存在性经此算例核对，闭合目标固定对所有解的唯一性。",
+    "preparer": "site-publication-84ddaeb26963286090f91aed3eded3d8c89b5e02",
+    "reviewer": "site-review-EbNM6KGAFsRrE3d7cqfa0M7H7JfOQ4qHQKROdYR3FL8",
+    "source_sha256": "97b5edcfb845c294ceb983013db4f910b1f2e1de385239e205ce346d7642481d",
+    "target_digest": "e7be04768b0bb6a84df2af68f215bbe36a8901094ccc219b3953836436f84794"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Bernd C. Kellner, On Stronger Conjectures that Imply the Erdős–Moser Conjecture, arXiv:1003.1646v1 (8 March 2010). Page 1, abstract and Section 1, Conjecture 1, equation (1).",
+    "path": "README.md",
+    "prior_credit": "Pieter Moree records that Paul Erdős posed the nontrivial-solution conjecture in a letter to Leo Moser around 1950. Moser proved a lower bound for any nontrivial solution in 1953. Bernd C. Kellner states the equivalent positive-integer uniqueness conjecture in the cited 2010 version.",
+    "revision": "84ddaeb26963286090f91aed3eded3d8c89b5e02",
+    "sha256": "97b5edcfb845c294ceb983013db4f910b1f2e1de385239e205ce346d7642481d"
+  },
+  "source_digest": "97b5edcfb845c294ceb983013db4f910b1f2e1de385239e205ce346d7642481d",
+  "sources": {
+    "README.md": {
+      "sha256": "97b5edcfb845c294ceb983013db4f910b1f2e1de385239e205ce346d7642481d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k m : ℕ, 0 < k → 0 < m →\n  Finset.sum (Finset.Ico 1 m) (fun i : ℕ => i ^ k) = m ^ k →\n  k = 1 ∧ m = 3\n)\n",
+    "state": "preparing",
+    "target_digest": "e7be04768b0bb6a84df2af68f215bbe36a8901094ccc219b3953836436f84794"
+  },
+  "target_id": "proposition"
+}
