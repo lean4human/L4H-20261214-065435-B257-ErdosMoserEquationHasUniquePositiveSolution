@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e7be04768b0bb6a84df2af68f215bbe36a8901094ccc219b3953836436f84794",
-      "source": {
-        "revision": "84ddaeb26963286090f91aed3eded3d8c89b5e02",
-        "path": "README.md",
-        "sha256": "97b5edcfb845c294ceb983013db4f910b1f2e1de385239e205ce346d7642481d",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Bernd C. Kellner, On Stronger Conjectures that Imply the Erdős–Moser Conjecture, arXiv:1003.1646v1 (8 March 2010). Page 1, abstract and Section 1, Conjecture 1, equation (1).",
-        "prior_credit": "Pieter Moree records that Paul Erdős posed the nontrivial-solution conjecture in a letter to Leo Moser around 1950. Moser proved a lower bound for any nontrivial solution in 1953. Bernd C. Kellner states the equivalent positive-integer uniqueness conjecture in the cited 2010 version."
-      },
       "reading": {
         "en": {
           "statement": "Write $S_k(m)=\\sum_{i=1}^{m-1}i^k$. Consider the Erdős–Moser equation\n\n$$\nS_k(m)=m^k\n$$\n\nIs $(k,m)=(1,3)$ its only solution in positive integers? This pair satisfies the equation since $1+2=3$.",
@@ -35,7 +23,43 @@
           "title": "Erdős–Moser 方程",
           "value": "形式化题面明确了求和上下限和两个未知数的取值范围，使证明可以确立唯一性，也使异于已知解的正整数解可以否证猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=1 时是空和与一，m=2 时是一与至少为二。m=0 在正指数下会给出零等于零，故 0<m 是实质限制。k=0 也由原题正性排除。",
+        "correspondence": {
+          "conclusion": "凡满足方程的正整数对，指数为 1 且端点为 3。推翻命题须证明该全称断言的否定，给出不同的正整数解即可。",
+          "correspondence": "指数为 1 时，用 2S_1(m)=m(m−1) 和可约去的正数 m 得 m=3，并验算 1+2=3。其余正指数正好是清单所问的 k≥2。",
+          "definitions": "S_k(m) 是从 1 到 m 减一的 k 次幂和。Lean 的半开有限区间 Finset.Ico 1 m 和自然数幂逐项保留其定义。",
+          "hypotheses": "变量 k 和 m 分别要求为正整数。Lean 的全称量词取自然数，再显式给出两个严格正性前提和原方程前提。",
+          "reviewer": "site-review-EbNM6KGAFsRrE3d7cqfa0M7H7JfOQ4qHQKROdYR3FL8",
+          "scope": "本题覆盖 Kellner 猜想 1 的全部正整数。第 3、4 节强化猜想及结尾的最大公约数求式问题各自有额外对象。",
+          "source_statement": "Kellner 的 arXiv:1003.1646v1 印刷第 1 页摘要排除指数至少为 2 的正整数解，第 1 节猜想 1 和式 (1) 表述同一方程的正整数解唯一性。"
+        },
+        "dependencies": "冻结文件导入 Mathlib，使用有限区间、有限求和、自然数幂及逻辑连接词。上游声明只用于比对受审命题，真值仍由正式解答验收决定。",
+        "domains": "k 和 m 是独立的全称正整数变量，i 只在给定 m 的有限区间内取自然数。式中的左右两边共用同一 k。",
+        "evidence": {
+          "audit_sha256": "ebe05cb9d9b857947f6ae186fee4edf4ec1066a85dc58baabf65692ec3ff28a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c33191423412d78f9b580c65629bef17b77cd33bfa5559a3a31c3c71e8ddf470"
+        },
+        "nonvacuity": "在 k=1、m=3 时，求和区间含 1 和 2，等式直接成立。存在性经此算例核对，闭合目标固定对所有解的唯一性。",
+        "preparer": "site-publication-84ddaeb26963286090f91aed3eded3d8c89b5e02",
+        "reviewer": "site-review-EbNM6KGAFsRrE3d7cqfa0M7H7JfOQ4qHQKROdYR3FL8",
+        "source_sha256": "97b5edcfb845c294ceb983013db4f910b1f2e1de385239e205ce346d7642481d",
+        "target_digest": "e7be04768b0bb6a84df2af68f215bbe36a8901094ccc219b3953836436f84794"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Bernd C. Kellner, On Stronger Conjectures that Imply the Erdős–Moser Conjecture, arXiv:1003.1646v1 (8 March 2010). Page 1, abstract and Section 1, Conjecture 1, equation (1).",
+        "path": "README.md",
+        "prior_credit": "Pieter Moree records that Paul Erdős posed the nontrivial-solution conjecture in a letter to Leo Moser around 1950. Moser proved a lower bound for any nontrivial solution in 1953. Bernd C. Kellner states the equivalent positive-integer uniqueness conjecture in the cited 2010 version.",
+        "revision": "84ddaeb26963286090f91aed3eded3d8c89b5e02",
+        "sha256": "97b5edcfb845c294ceb983013db4f910b1f2e1de385239e205ce346d7642481d"
+      },
+      "state": "ready",
+      "target_digest": "e7be04768b0bb6a84df2af68f215bbe36a8901094ccc219b3953836436f84794"
     }
   }
 }
